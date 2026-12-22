@@ -3,6 +3,11 @@
 </p>
 
 <p align="center">
+  <strong>📡 RBTV+ live games integration + StevenBlack hosts ad blocking</strong><br>
+  Live Games screen inside Live TV — direct HLS streams, no web page, no WebView, no ad pop-ups. Full details: <a href="RBTV-LIVE-GAMES.md">RBTV-LIVE-GAMES.md</a>.
+</p>
+
+<p align="center">
   <a href="https://pub-e74cbec53b424efd9c1980dfee28bf83.r2.dev/Eclipse-1152.apk"><img src="assets/eclipse/install.svg" width="230" alt="Download Eclipse 1.3.0 APK (167 MB)"></a>
   &nbsp;
   <a href="RELEASE.md"><img src="assets/eclipse/version.svg" width="144" alt="Stable 1.3.0, build 1152"></a>
@@ -17,7 +22,7 @@
   <strong>Downloader code <a href="https://aftv.news/9396881">9396881</a></strong>
 </p>
 
-## Fork additions: RBTV+ live games + ad blocking
+## RBTV+ live games integration + ad blocking
 
 This fork adds two features on top of upstream:
 
