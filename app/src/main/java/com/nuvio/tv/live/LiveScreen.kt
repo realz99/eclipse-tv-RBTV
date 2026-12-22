@@ -37,13 +37,27 @@ internal fun LiveScreen(settings: () -> Unit) {
         DisposableEffect(vm) {
             onDispose { tv.fullscreen=false; vm.playback.close() }
         }
+        var showGames by remember { mutableStateOf(false) }
         if (tv.fullscreen) {
             BackHandler { tv.fullscreen=false }
             LiveTvPlayerScreen(onBack={ tv.fullscreen=false },viewModel=vm)
+        } else if (showGames) {
+            BackHandler { showGames=false }
+            Box(Modifier.fillMaxSize().padding(top=55.dp)) {
+                LiveGamesScreen(
+                    onBack = { showGames=false },
+                    onPlay = { channel ->
+                        vm.playback.play(channel)
+                        tv.fullscreen = true
+                    }
+                )
+            }
         } else {
             Box(Modifier.fillMaxSize().background(ocean).padding(top=55.dp)) {
                 LiveTvGuideScreen(onOpenFullscreen={tv.fullscreen=true},
-                    onOpenSettings={tv.openSetup=true;settings()},viewModel=vm)
+                    onOpenSettings={tv.openSetup=true;settings()},
+                    onOpenGames={ showGames=true },
+                    viewModel=vm)
             }
         }
     }

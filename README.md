@@ -17,6 +17,15 @@
   <strong>Downloader code <a href="https://aftv.news/9396881">9396881</a></strong>
 </p>
 
+## Fork additions: RBTV+ live games + ad blocking
+
+This fork adds two features on top of upstream:
+
+- **RBTV+ live games** — the live-match feed of the RBTV+ Android app (`com.rblive.app`, v3.0.324) is read directly and its games appear in a **Live games** screen inside Live TV (button in the guide header). Every stream is a direct HLS playlist resolved through the feed's own API; nothing opens a web page, a WebView or an ad pop-up.
+- **Hosts-file ad blocking** — [StevenBlack/hosts](https://github.com/StevenBlack/hosts) is fetched at start-up, cached, refreshed daily, and enforced in the DNS lookup and OkHttp clients, so ad, tracker and pop-up domains are refused before a connection is made.
+
+The RBtv++ APK was decompiled and audited first (REA-Prompts workflow) to recover the feed protocol and find where its pop-ups come from. Full details, the feed protocol and the audit are in [RBTV-LIVE-GAMES.md](RBTV-LIVE-GAMES.md).
+
 ## Eclipse TV
 
 Pick up an episode from **Continue Watching**, browse your Xperience collections in their own tab, or switch profiles with your remote. Each viewer can choose a background, an accent color and card sizes that are easy to read from the couch.

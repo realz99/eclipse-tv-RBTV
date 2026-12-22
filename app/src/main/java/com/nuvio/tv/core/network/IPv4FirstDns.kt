@@ -11,6 +11,7 @@ import java.net.InetAddress
  */
 class IPv4FirstDns(private val delegate: Dns = Dns.SYSTEM) : Dns {
     override fun lookup(hostname: String): List<InetAddress> {
+        if (AdBlock.isBlocked(hostname)) throw java.net.UnknownHostException("blocked by ad blocker: $hostname")
         val addresses = delegate.lookup(hostname)
         return addresses.sortedBy { if (it is Inet4Address) 0 else 1 }
     }

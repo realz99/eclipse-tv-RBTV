@@ -117,7 +117,8 @@ private fun floorSlot(ms: Long) = ms - Math.floorMod(ms, SLOT_MS)
 internal fun LiveTvGuideScreen(
     onOpenFullscreen: () -> Unit,
     onOpenSettings: () -> Unit,
-    viewModel: LiveTvViewModel
+    viewModel: LiveTvViewModel,
+    onOpenGames: () -> Unit = {}
 ) {
     fun goFullscreen() {
         viewModel.markFullscreenOpened()
@@ -488,6 +489,7 @@ internal fun LiveTvGuideScreen(
                 playbackError = playback.error,
                 catchupTitle = playback.catchupTitle,
                 status = status.message.takeIf { status.loading },
+                onOpenGames = onOpenGames,
                 actions = {
                     GuideActions(hideUnlisted,settingsFocus,filterFocus,
                         { toolsFocused=it },onOpenSettings,::setFilter,
@@ -1024,6 +1026,7 @@ private fun GuideHeader(
     playbackError: String?,
     catchupTitle: String?,
     status: String?,
+    onOpenGames: () -> Unit,
     actions:@Composable ()->Unit
 ) {
     if (!settings.showProgramDetails && !showPreview) {
@@ -1034,6 +1037,10 @@ private fun GuideHeader(
         ) {
             LiveText("Live TV", size = 16.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
             status?.let { LiveText(it, color = slate, size = 13.sp) }
+            Spacer(Modifier.width(16.dp))
+            LiveFocusRow(onClick = onOpenGames) { f ->
+                LiveText("Live games", color = focusedTextColor(f), size = 14.sp, weight = FontWeight.SemiBold)
+            }
             Spacer(Modifier.width(16.dp))
             LiveText(formatClock(now, settings.use24HourClock), size = 16.sp, weight = FontWeight.SemiBold)
             Spacer(Modifier.width(16.dp))
@@ -1065,6 +1072,9 @@ private fun GuideHeader(
                 }
             }
         } else Spacer(Modifier.weight(1f))
+        LiveFocusRow(onClick = onOpenGames) { f ->
+            LiveText("Live games", color = focusedTextColor(f), size = 14.sp, weight = FontWeight.SemiBold)
+        }
         actions()
         if (showPreview && playingKey != null) {
             Box(Modifier.fillMaxHeight().aspectRatio(16f/9f).clip(RoundedCornerShape(10.dp)).background(Color.Black)) {

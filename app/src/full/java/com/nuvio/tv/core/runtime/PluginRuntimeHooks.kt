@@ -51,6 +51,7 @@ object PluginRuntimeHooks {
             try {
                 app.baseClient = OkHttpClient.Builder()
                     .dns(com.nuvio.tv.core.network.IPv4FirstDns())
+                    .addInterceptor(com.nuvio.tv.core.network.AdBlock.interceptor)
                     .cookieJar(NuvioApplication.extensionCookieJar)
                     .followRedirects(true)
                     .followSslRedirects(true)

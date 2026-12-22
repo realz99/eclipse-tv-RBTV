@@ -117,6 +117,7 @@ object NetworkModule {
                     .build()
                 chain.proceed(request)
             }
+            .addInterceptor(com.nuvio.tv.core.network.AdBlock.interceptor)
             .addInterceptor(SentryNetworkBreadcrumbInterceptor())
             // Prevent OkHttp from caching error responses (4xx/5xx).
             .addNetworkInterceptor { chain ->
@@ -180,6 +181,7 @@ object NetworkModule {
                 .build()
             chain.proceed(request)
         }
+        .addInterceptor(com.nuvio.tv.core.network.AdBlock.interceptor)
         .addInterceptor(HttpLoggingInterceptor().apply {
             level = if (BuildConfig.DEBUG) HttpLoggingInterceptor.Level.BASIC
             else HttpLoggingInterceptor.Level.NONE
@@ -203,6 +205,7 @@ object NetworkModule {
                     .build()
                 chain.proceed(request)
             }
+            .addInterceptor(com.nuvio.tv.core.network.AdBlock.interceptor)
             .addInterceptor(SentryNetworkBreadcrumbInterceptor())
             .build()
 
