@@ -164,7 +164,7 @@ object RbtvLive {
             group = SOURCE_NAME,
             number = 0,
             url = stream.url,
-            headers = stream.headers,
+            headers = mapOf("user-agent" to UA, "origin" to ORIGIN, "referer" to REFERER) + stream.headers,
         )
     }
 
