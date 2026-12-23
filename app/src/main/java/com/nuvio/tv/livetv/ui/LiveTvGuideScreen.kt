@@ -1039,6 +1039,12 @@ private fun GuideHeader(
             status?.let { LiveText(it, color = slate, size = 13.sp) }
             Spacer(Modifier.width(16.dp))
             LiveFocusRow(onClick = onOpenGames) { f ->
+                androidx.compose.foundation.Image(
+                    painter = androidx.compose.ui.res.painterResource(com.nuvio.tv.R.drawable.rbtv_logo),
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(Modifier.width(6.dp))
                 LiveText("Live games", color = focusedTextColor(f), size = 14.sp, weight = FontWeight.SemiBold)
             }
             Spacer(Modifier.width(16.dp))
@@ -1073,6 +1079,12 @@ private fun GuideHeader(
             }
         } else Spacer(Modifier.weight(1f))
         LiveFocusRow(onClick = onOpenGames) { f ->
+            androidx.compose.foundation.Image(
+                painter = androidx.compose.ui.res.painterResource(com.nuvio.tv.R.drawable.rbtv_logo),
+                contentDescription = null,
+                modifier = Modifier.size(18.dp),
+            )
+            Spacer(Modifier.width(6.dp))
             LiveText("Live games", color = focusedTextColor(f), size = 14.sp, weight = FontWeight.SemiBold)
         }
         actions()

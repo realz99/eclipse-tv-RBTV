@@ -89,6 +89,11 @@ internal fun LiveGamesScreen(
 
     Column(modifier = modifier.fillMaxSize().background(ocean).padding(horizontal = 28.dp, vertical = 16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            androidx.compose.foundation.Image(
+                painter = androidx.compose.ui.res.painterResource(com.nuvio.tv.R.drawable.rbtv_logo),
+                contentDescription = "RBTV+",
+                modifier = Modifier.size(34.dp),
+            )
             LiveText("Live Games", size = 26.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
             LiveText("RBTV+", color = mint, size = 14.sp, weight = FontWeight.SemiBold)
             LiveFocusRow(onClick = { loadGames() }) { f ->
