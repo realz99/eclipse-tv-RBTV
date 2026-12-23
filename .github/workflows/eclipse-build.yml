@@ -47,15 +47,16 @@ jobs:
       - name: Reject test-only APK
         run: |
           AAPT2=$(find "$ANDROID_HOME/build-tools" -name aapt2 -type f | sort -V | tail -1)
-          APK=app/build/outputs/apk/full/debug/app-full-universal-debug.apk
-          if "$AAPT2" dump xmltree --file AndroidManifest.xml "$APK" | grep -q 'android:testOnly.*true'; then
-            echo "APK cannot be installed by the normal Android installer: $APK" >&2
-            exit 1
-          fi
+          for apk in app/build/outputs/apk/full/debug/*.apk; do
+            if "$AAPT2" dump xmltree --file AndroidManifest.xml "$apk" | grep -q 'android:testOnly.*true'; then
+              echo "APK cannot be installed by the normal Android installer: $apk" >&2
+              exit 1
+            fi
+          done
       - name: Upload disposable CI build
         uses: actions/upload-artifact@v4
         with:
-          name: Eclipse-CI-only
-          path: app/build/outputs/apk/full/debug/app-full-universal-debug.apk
+          name: Eclipse-RBTV-debug-apks
+          path: app/build/outputs/apk/full/debug/*.apk
           if-no-files-found: error
           retention-days: 7
