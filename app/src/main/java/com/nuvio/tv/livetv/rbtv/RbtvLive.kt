@@ -70,6 +70,8 @@ object RbtvLive {
 
     private val http: OkHttpClient by lazy {
         OkHttpClient.Builder()
+            .dns(com.nuvio.tv.core.network.IPv4FirstDns())
+            .addInterceptor(com.nuvio.tv.core.network.AdBlock.interceptor)
             .connectTimeout(12, TimeUnit.SECONDS)
             .readTimeout(20, TimeUnit.SECONDS)
             .callTimeout(40, TimeUnit.SECONDS)

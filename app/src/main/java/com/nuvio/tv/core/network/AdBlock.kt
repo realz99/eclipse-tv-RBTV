@@ -4,6 +4,7 @@ import android.content.Context
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
@@ -47,7 +48,10 @@ object AdBlock {
         if (!started.compareAndSet(false, true)) return
         scope.launch {
             runCatching { loadCached() }
-            runCatching { refreshIfNeeded() }
+            while (true) {
+                runCatching { refreshIfNeeded() }
+                delay(60 * 60_000L)
+            }
         }
     }
 
