@@ -42,7 +42,16 @@ jobs:
           } >> "$GITHUB_ENV"
 
       - name: Assemble universal preview
-        run: bash gradlew :app:assembleFullDebug --stacktrace
+        run: bash gradlew :app:assembleFullDebug -Pandroid.injected.testOnly=false --stacktrace
+
+      - name: Reject test-only APK
+        run: |
+          AAPT2=$(find "$ANDROID_HOME/build-tools" -name aapt2 -type f | sort -V | tail -1)
+          APK=app/build/outputs/apk/full/debug/app-full-universal-debug.apk
+          if "$AAPT2" dump xmltree --file AndroidManifest.xml "$APK" | grep -q 'android:testOnly.*true'; then
+            echo "APK cannot be installed by the normal Android installer: $APK" >&2
+            exit 1
+          fi
       - name: Upload disposable CI build
         uses: actions/upload-artifact@v4
         with:
