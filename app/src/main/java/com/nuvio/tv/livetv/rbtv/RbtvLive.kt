@@ -26,6 +26,13 @@ object RbtvLive {
     private const val UA = "rbapp/--dg-snd-app-324/3.0.324/android_34_14/Google_Pixel_7_arm64/UTC/en"
     private const val ORIGIN = "https://www.rbtv77.com"
     private const val REFERER = "https://teagan01bp.mvksstick9uq6cprotection.cfd/"
+    private fun playbackHeaders(custom: Map<String, String>): Map<String, String> =
+        mutableMapOf("User-Agent" to UA, "Origin" to ORIGIN, "Referer" to REFERER).apply {
+            custom.forEach { (name, value) ->
+                keys.firstOrNull { it.equals(name, ignoreCase = true) }?.let { remove(it) }
+                put(name, value)
+            }
+        }
 
     /** PBSportType values the feed knows. */
     private val SPORT_TYPES = listOf(1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 90)
@@ -164,7 +171,7 @@ object RbtvLive {
             group = SOURCE_NAME,
             number = 0,
             url = stream.url,
-            headers = mapOf("user-agent" to UA, "origin" to ORIGIN, "referer" to REFERER) + stream.headers,
+            headers = playbackHeaders(stream.headers),
         )
     }
 
